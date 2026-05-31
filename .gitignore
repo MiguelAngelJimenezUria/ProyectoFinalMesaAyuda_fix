@@ -1,0 +1,63 @@
+﻿## -------------------------------------------------------
+## .gitignore para proyecto .NET 8 / ASP.NET Core + Rider
+## -------------------------------------------------------
+
+# Carpetas de compilación
+bin/
+obj/
+
+# Configuración de usuario (secretos, overrides locales)
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+
+# Secretos de usuario de .NET
+**/Properties/launchSettings.json
+
+# Carpetas de Visual Studio / Rider
+.vs/
+.idea/
+*.DotSettings.user
+
+# Paquetes NuGet restaurados localmente
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Archivos de caché NuGet
+.nuget/
+
+# Publicaciones / salida de despliegue
+publish/
+out/
+
+# Cobertura de pruebas
+coverage/
+*.opencover.xml
+*.cobertura.xml
+TestResults/
+
+# Logs
+*.log
+logs/
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+

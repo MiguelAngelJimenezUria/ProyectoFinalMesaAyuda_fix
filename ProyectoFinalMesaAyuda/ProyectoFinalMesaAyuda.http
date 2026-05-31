@@ -1,0 +1,6 @@
+@ProyectoFinalMesaAyuda_HostAddress = http://localhost:5213
+
+GET {{ProyectoFinalMesaAyuda_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
