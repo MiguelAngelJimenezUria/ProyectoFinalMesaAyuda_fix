@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProyectoFinalMesaAyuda.Application.UseCases.Usuario;
 
@@ -6,6 +7,7 @@ namespace ProyectoFinalMesaAyuda.Controller;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]                          // todos los endpoints requieren estar autenticado
 public class UsuarioController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -16,6 +18,7 @@ public class UsuarioController : ControllerBase
     }
     
     [HttpGet]
+    [Authorize(Roles = "Administrador")]     // solo Admin ve todos los usuarios
     public async Task<IActionResult> GetAll()
     {
         var result = await _mediator.Send(new GetAllUsuariosQuery());
@@ -23,6 +26,7 @@ public class UsuarioController : ControllerBase
     }
     
     [HttpGet("{id:int}")]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> GetById(int id)
     {
         var result = await _mediator.Send(new GetUsuarioByIdQuery(id));
@@ -30,13 +34,21 @@ public class UsuarioController : ControllerBase
     }
     
     [HttpPost]
+    [AllowAnonymous]                  
     public async Task<IActionResult> Create([FromBody] CreateUsuarioCommand command)
     {
-        var created = await _mediator.Send(command);
+        var esAdminAutenticado = User.Identity is { IsAuthenticated: true } && User.IsInRole("Administrador");
+
+        var safeCommand = esAdminAutenticado
+            ? command
+            : command with { Rol = "Cliente", Activo = true };
+
+        var created = await _mediator.Send(safeCommand);
         return CreatedAtAction(nameof(GetById), new { id = created.usuario_id }, created);
     }
     
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Update(int id, [FromBody] UpdateUsuarioCommand command)
     {
         if (id != command.Id) return BadRequest("El id de la ruta no coincide con el del cuerpo.");
@@ -45,10 +57,10 @@ public class UsuarioController : ControllerBase
     }
     
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Administrador")]     // solo Admin elimina usuarios
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _mediator.Send(new DeleteUsuarioCommand(id));
         return deleted ? NoContent() : NotFound();
     }
 }
-

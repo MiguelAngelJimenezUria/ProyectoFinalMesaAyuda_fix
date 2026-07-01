@@ -29,7 +29,7 @@ public class CreateUsuarioCommandHandler : IRequestHandler<CreateUsuarioCommand,
             nombre         = request.Nombre,
             apellido       = request.Apellido,
             correo         = request.Correo,
-            password_hash  = request.PasswordHash,
+            password_hash  = BCrypt.Net.BCrypt.HashPassword(request.PasswordHash),
             rol            = request.Rol,
             activo         = request.Activo,
             fecha_creacion = DateTime.UtcNow
